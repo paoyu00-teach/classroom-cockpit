@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>課堂控台 快速上手卡</title>
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f1f5f9; color: #1e293b; font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; font-size: 14px; line-height: 1.55; }
+  .page { max-width: 210mm; margin: 16px auto; padding: 14mm 12mm; background: #fff; border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+  h1 { margin: 0; font-size: 26px; }
+  .sub { margin: 2px 0 0; color: #64748b; font-size: 13px; }
+  .url { margin: 10px 0 14px; padding: 10px 14px; border-radius: 10px; background: #0f766e; color: #fff; font-size: 17px; font-weight: 700; word-break: break-all; }
+  .url small { display: block; font-size: 12px; font-weight: 400; opacity: .85; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { border: 2px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; break-inside: avoid; }
+  .card.first { grid-column: 1 / -1; border-color: #f59e0b; background: #fffbeb; }
+  .card.warn { border-color: #fca5a5; background: #fef2f2; }
+  .card h2 { margin: 0 0 6px; font-size: 16px; }
+  ol, ul { margin: 0; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; list-style: none; padding: 0; }
+  .steps li { background: #fff; border: 1.5px solid #fde68a; border-radius: 10px; padding: 8px; margin: 0; }
+  .steps b.n { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: #f59e0b; color: #fff; align-items: center; justify-content: center; margin-right: 4px; font-size: 13px; }
+  .btn { display: inline-block; padding: 0 6px; border-radius: 6px; background: #e2e8f0; font-weight: 700; white-space: nowrap; }
+  .star { color: #d97706; font-size: 16px; }
+  .note { color: #64748b; font-size: 12.5px; }
+  .foot { margin-top: 10px; text-align: center; color: #64748b; font-size: 12px; }
+  @media (max-width: 640px) {
+    .page { margin: 0; border-radius: 0; padding: 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media print {
+    body { background: #fff; font-size: 12.5px; }
+    .page { margin: 0; padding: 0; box-shadow: none; max-width: none; }
+    .card, .url { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>課堂控台 快速上手卡</h1>
+  <p class="sub">給老師看的，請不要給學生看（裡面有暗中指定抽籤的方法）。詳細內容請看<a href="guide.html">「完整使用說明」</a>。</p>
+
+  <div class="url">https://paoyu00-teach.github.io/classroom-cockpit/
+    <small>iPad 請用 Safari 打開；電腦用 Chrome 或 Edge 也可以</small></div>
+
+  <div class="grid">
+    <div class="card first">
+      <h2>🟡 第一次使用（約 5 分鐘）</h2>
+      <ol class="steps">
+        <li><b class="n">1</b><b>加入主畫面</b><br>Safari 點「分享」<span class="btn">□↑</span> →「加入主畫面」→「加入」。</li>
+        <li><b class="n">2</b><b>從圖示打開</b><br>關掉網頁，改點主畫面的「課堂控台」圖示。<b>以後都從這裡開。</b></li>
+        <li><b class="n">3</b><b>照黃色框做</b><br>最上面的黃色框：貼上名單 → 取班名、按 <span class="btn">💾 儲存這一班</span>。</li>
+        <li><b class="n">4</b><b>開始上課</b><br>按 <span class="btn">▷ 開始上課</span>。<br>別的班：點「班級 2」再做一次。</li>
+      </ol>
+      <p class="note" style="margin:6px 0 0;">名單可以從 Excel 複製貼上：每行一個人，不要選到標題列。</p>
+    </div>
+
+    <div class="card">
+      <h2>📅 每次上課</h2>
+      <ol>
+        <li>點主畫面的「課堂控台」圖示。</li>
+        <li>在「⚡ 快速切換班級」點今天的班。</li>
+        <li>按 <span class="btn">▷ 生成大富翁地圖並開始上課</span>。</li>
+        <li>按 <span class="btn">⚄ 擲骰子</span> 抽人。</li>
+        <li>點學生的格子，可以加分、扣分。</li>
+        <li>下課按 <span class="btn">🏁 下課結算記錄</span>，填今天進度。</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>📄 上課教材（每班選一次）</h2>
+      <ul>
+        <li>按 <span class="btn">📁 選擇 PDF／PPT</span> 選檔案。</li>
+        <li><b>PDF</b>：按 <span class="btn">🚀 開啟 PDF</span>，自動到上次那一頁。點右邊下一頁、左邊上一頁；<b>兩指張開放大</b>；按 <span class="btn">✕ 關閉</span> 自動記住頁數。</li>
+        <li><b>PPT</b>：按 <span class="btn">🚀 開啟 PPT</span>，會提醒上次第幾頁 → 選 PowerPoint 或 Keynote 打開 → 自己翻到那一頁。下課時填「上到第 __ 頁」，按 <span class="btn">💾 儲存進度</span>。</li>
+        <li>用 GoodNotes 的老師：每班複製一份 PDF，GoodNotes 會自己記頁數。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="star">★</span> 暗中指定（學生看不出來）</h2>
+      <p style="margin:0 0 4px;">棋盤中間、骰子上方那排小圖案裡，只有兩顆星星是按鈕：</p>
+      <ul>
+        <li>點 <span class="star">★</span>（實心），再點學生格子 → 他<b>一定會被抽到</b>。</li>
+        <li>點 <span class="star">☆</span>（空心），再點學生格子 → 他<b>這節課抽不到</b>。</li>
+        <li>再做一次同樣的動作 = 取消。點了不會跳出加減分視窗。</li>
+        <li><b>長按星星 2 秒</b>：打開課前名單設定，可以設定整學期或這節課「一定點／不點」。請在投影之前設定。</li>
+      </ul>
+    </div>
+
+    <div class="card warn">
+      <h2>⚠️ 一定要記得</h2>
+      <ul>
+        <li><b>永遠從主畫面圖示打開</b>。在 Safari 分頁裡輸入的名單，圖示裡看不到。</li>
+        <li><b>定期備份</b>：按 <span class="btn">📦 匯出全部備份</span>，把檔案存到雲端硬碟。換 iPad 或刪掉圖示，資料就會不見。</li>
+        <li><b>用電腦、資料想存隨身碟</b>（Edge／Chrome）：在隨身碟建一個資料夾，按 <span class="btn">🔌 資料存在隨身碟</span> 選它，之後自動儲存。換電腦時再選一次同一個資料夾。</li>
+        <li>名單、分數只存在自己的 iPad，不會上傳，別的老師看不到。</li>
+        <li>請假的學生：名單那一行最後加上 <span class="btn">#缺席</span>，或按「👥 出缺勤快速勾選」。</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="foot">課堂控台・快速上手卡｜可以列印成 A4 一張，貼在講桌</p>
+</div>
+</body>
+</html>

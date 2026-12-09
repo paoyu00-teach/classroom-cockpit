@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>課堂控台 iPad 版使用說明</title>
+<style>
+  :root { --ink:#1f2937; --muted:#5b6475; --line:#e3e8f0; --accent:#4f46e5; --warn:#b45309; --bg:#ffffff; --soft:#f5f7fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  h2 { font-size: 21px; margin: 36px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+  h3 { font-size: 17px; margin: 22px 0 6px; }
+  ol, ul { padding-left: 1.4em; }
+  li { margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); }
+  .box { background: var(--soft); border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 6px; margin: 12px 0; }
+  .warn { border-left-color: var(--warn); background: #fff8eb; }
+  .shapes { font-family: "Segoe UI Symbol","Apple Symbols",sans-serif; font-size: 22px; letter-spacing: 6px; color: #c99a1e; }
+  .key { font-weight: 800; color: var(--accent); }
+  code { background: var(--soft); padding: 1px 6px; border-radius: 4px; }
+  @media print { body { font-size: 13px; } h2 { break-after: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>課堂控台 iPad 版使用說明</h1>
+<p class="sub">大富翁抽籤 × 課堂記點 × 暗中指定抽籤</p>
+
+<div class="box">
+  <strong>第一次使用，只要 3 步（約 5 分鐘）</strong>
+  <ol>
+    <li><strong>在 iPad 打開網址</strong>：用 Safari 打開<br><strong style="font-size:1.15em">https://paoyu00-teach.github.io/classroom-cockpit/</strong></li>
+    <li><strong>加入主畫面</strong>：點 Safari 的「分享」按鈕（方框加向上箭頭）→ 往下滑找到「加入主畫面」→ 按「加入」。主畫面會多一個「課堂控台」圖示，以後都點這個圖示打開。</li>
+    <li><strong>照畫面最上面的黃色框做</strong>：從主畫面圖示打開後，最上面會有一個黃色的「第一次使用？照這 3 步做」框：
+      <ul>
+        <li>按「✏️ 清空範例，開始貼名單」，在名單框貼上學生名單，每行一人，例如 <code>01 王小明</code>。可以直接從 Excel 或 Google 試算表複製貼上（不要選到標題列）。</li>
+        <li>輸入班級名稱，按「💾 儲存這一班」。</li>
+        <li>按「▷ 開始上課」。</li>
+      </ul>
+      還有別的班，就在「⚡ 快速切換班級」點「班級 2」，黃色框會再出現。詳細步驟見第三節。
+    </li>
+  </ol>
+  以後每次上課，只要點主畫面的「課堂控台」圖示。<br>
+  📄 另外有一張「<a href="card.html"><strong>快速上手卡</strong></a>」，可以印成 A4 一張貼在講桌。
+</div>
+<div class="box warn">為什麼不能直接把檔案複製到 iPad 來用？因為 Apple 規定 iPad 不能直接執行網頁檔，在「檔案」App 裡點開只會預覽，按鈕都按不動。所以要用網址打開。</div>
+<div class="box">每位老師的名單、分數、設定，都只存在<strong>自己的 iPad</strong> 裡。大家用同一個網址，也看不到彼此的資料，也不會上傳到網路。</div>
+
+<h2>一、資料夾裡有什麼</h2>
+<table>
+  <tr><th>檔案</th><th>用途</th></tr>
+  <tr><td><code>ClassroomCockpit_iPad</code> 資料夾</td><td>iPad 版程式本體：<code>index.html</code>（主畫面）、<code>app.js</code>、<code>style.css</code>、<code>timer.html</code>（計時器）</td></tr>
+  <tr><td><code>iPad使用說明.html</code></td><td>就是這份說明</td></tr>
+</table>
+<div class="box">iPad 版<strong>沒有內建任何學生姓名</strong>。班級名單請自己輸入，或從筆電用「全部備份」搬過來（見第三節）。</div>
+
+<h2>二、給分享者：把程式放上網址（只需做一次）</h2>
+<p>這一節是給<strong>負責分享的人</strong>看的，一般使用的老師可以跳過。網址做好之後，把網址和這份說明一起傳給其他老師就可以了。</p>
+<div class="box warn">iPad 不能像筆電一樣，在「檔案」App 或 Google 雲端硬碟裡直接點開 <code>index.html</code> 來用。點開只會看到預覽畫面，按鈕都按不動。</div>
+
+<h3>只要做一次：把程式放上網路，再「加入主畫面」</h3>
+<ol>
+  <li>✅ 已完成：程式放在 GitHub 專案 <code>paoyu00-teach/classroom-cockpit</code>，網址是 <strong>https://paoyu00-teach.github.io/classroom-cockpit/</strong>。以後改了程式，請 Claude 重新產生 iPad 版並更新這個專案即可。</li>
+  <li>在 iPad 上用 <strong>Safari</strong> 打開那個網址。</li>
+  <li>點網址列旁的「分享」按鈕（方框加向上箭頭）→ 選「<strong>加入主畫面</strong>」→ 按「加入」。</li>
+  <li>之後都從主畫面上的「課堂控台」圖示打開。它會像一般 App 一樣全螢幕顯示，不會出現 Safari 的網址列。</li>
+</ol>
+<div class="box">放上網路的只有程式本身，<strong>學生名單不會上傳</strong>。名單只存在你的 iPad 裡。</div>
+
+<h2>三、設定班級名單</h2>
+<h3>方法 A：直接在 iPad 上輸入（大多數老師用這個）</h3>
+<ol>
+  <li>點上方「⚡ 快速切換班級」裡的一個班，例如「班級 1」。最多可以存 5 個班。</li>
+  <li>在右邊的名單框貼上或輸入學生名單，<strong>每行一個人</strong>，前面可以加座號，例如 <code>01 王小明</code>。</li>
+  <li>按綠色的「💾 立即儲存此班名單」。</li>
+  <li>想把「班級 1」改成真正的班名（例如「三年忠班」）：點上方「▤ 班級設定存檔」→ 選擇槽位 → 輸入班級名稱 → 按「📝 暫存至槽位」。</li>
+  <li>今天有人請假：點「👥 出缺勤快速勾選」，點一下請假的學生，棋盤就會自動跳過他。</li>
+</ol>
+<div class="box">
+  <strong>最簡單：從 Excel 或 Google 試算表直接複製貼上</strong>
+  <ol>
+    <li>在 Excel 選取學生那幾列。可以只選「姓名」一欄，也可以「座號＋姓名」兩欄一起選。</li>
+    <li>按「複製」，回到課堂控台，把名單框原本的字刪掉，再貼上。</li>
+    <li>按「💾 立即儲存此班名單」。</li>
+  </ol>
+  注意：
+  <ul>
+    <li><strong>一列只放一個學生</strong>。</li>
+    <li><strong>不要選到第一列的標題</strong>，例如「座號」「姓名」那一列，否則它會被當成一個學生。選到的話，貼上後把那一行刪掉就好。</li>
+    <li>不要選到第三欄以後的資料，例如電話、家長，否則那些也會被貼進格子裡。</li>
+  </ul>
+</div>
+<div class="box warn">也可以用「⇧ 從 CSV 匯入名單」，但它<strong>只會讀每一列的第一欄</strong>。如果你的檔案第一欄是座號，匯入後就只剩數字、沒有姓名。所以建議用上面的複製貼上。</div>
+
+<h3>方法 B：從電腦版的課堂控台搬過來</h3>
+<p>如果你原本就在電腦上用課堂控台，可以把資料整包搬到 iPad：</p>
+<h3>在電腦上</h3>
+<ol>
+  <li>打開「課堂抽籤主控台」，回到設定頁（有名單輸入框的那一頁）。</li>
+  <li>點紫色的「<span class="key">📦 匯出全部備份</span>」，會下載一個檔案：<code>課堂控台全部備份_日期.json</code>。</li>
+  <li>這個檔案包含 5 個班級的名單、機會／命運卡牌、上課進度，以及「一定點／不點」的名單設定。</li>
+  <li>把檔案傳到 iPad，用 AirDrop、Google 雲端硬碟，或 LINE 傳給自己都可以。</li>
+</ol>
+<h3>在 iPad 上</h3>
+<ol>
+  <li><strong>從主畫面的「課堂控台」圖示</strong>打開程式（不要用 Safari 分頁，原因見第六節）。</li>
+  <li>在設定頁點橘色的「<span class="key">📥 匯入全部備份</span>」，選剛剛的備份檔。</li>
+  <li>出現「會覆蓋目前資料」的提醒時按「確定」，就完成了。</li>
+</ol>
+<div class="box warn">這個檔案裡有學生姓名，請不要傳到公開的地方。搬完之後，iPad 和筆電的資料<strong>不會自動同步</strong>。哪一邊改了名單，就要再匯出、匯入一次。</div>
+
+<h2>四、上課操作</h2>
+<h3>抽籤與記點</h3>
+<ul>
+  <li><strong>擲骰子／跑馬燈</strong>：抽出幸運星，可以直接給分。</li>
+  <li><strong>點一下學生格子</strong>：跳出記點氣泡，可以加分或扣分。</li>
+  <li><strong>骰子數 ＋／−</strong>：可以設 1～6。畫面上一樣只有兩顆骰子，多出來的骰子數會加到點數範圍裡。例如 3 顆時，一顆是 1～12，另一顆是 1～6。</li>
+</ul>
+
+<h3>暗中指定（學生看不出來）</h3>
+<p>狀態列下方有一排裝飾圖形，每種形狀都有實心和空心：</p>
+<p class="shapes">◆ ♡ ● ★ △ ♣ ○ ♥ ■ ☆ ▲ ◇ ♧ □</p>
+<p>其中<strong>只有星星 ★ 和 ☆ 是按鈕</strong>，其他都只是裝飾。</p>
+<table>
+  <tr><th>操作</th><th>效果</th></tr>
+  <tr><td>點實心 <strong>★</strong> → 再點某位學生的格子</td><td>下一次<strong>一定抽到</strong>他</td></tr>
+  <tr><td>點空心 <strong>☆</strong> → 再點某位學生的格子</td><td>這節課<strong>抽不到</strong>他</td></tr>
+  <tr><td>對同一位學生再做一次</td><td>取消設定</td></tr>
+  <tr><td><strong>長按</strong> ★ 或 ☆ 約 2 秒</td><td>打開課前「班級名單設定」</td></tr>
+</table>
+<ul>
+  <li>點過星星之後再點學生格子，畫面<strong>完全沒有反應</strong>，也不會跳出記點氣泡。</li>
+  <li>設定成功時，星星下方會閃一個很小的實心點；取消時則是很小的空心圈。大約 0.7 秒就會消失，只有靠近螢幕才看得到。</li>
+  <li>點了星星後 6 秒內沒點學生，就會自動取消。</li>
+  <li>★ 設定好之後畫面上不會留下記號，那位學生被抽到後，設定會自動失效。</li>
+  <li>骰子點數一定等於棋子走的格數。機會、命運、任意門也會避開「抽不到」的學生，學生看不出破綻。</li>
+</ul>
+
+<h3>課前名單設定（整學期／本節課）</h3>
+<p>長按 ★ 或 ☆ 2 秒就會打開。在設定頁長按班級名稱 2 秒也可以。每位學生有兩欄：</p>
+<table>
+  <tr><th>欄位</th><th>選項</th><th>說明</th></tr>
+  <tr><td>整學期</td><td>一般／一定點／不點</td><td>會一直保留</td></tr>
+  <tr><td>本節課</td><td>跟整學期／一定點／不點／一般</td><td>只在今天有效，明天自動清除。和整學期不同時，以本節課為準</td></tr>
+</table>
+<ul>
+  <li><strong>一定點</strong>：這節課一定會被抽到一次，會在前幾次抽籤優先抽出，抽過之後就跟大家一樣。</li>
+  <li><strong>不點</strong>：名字照樣出現在棋盤上，但永遠抽不到。</li>
+  <li>「重設今天已抽過紀錄」：讓「一定點」的學生今天可以再被優先抽一次。</li>
+</ul>
+<div class="box warn">這個設定畫面會直接寫出「一定點／不點」，請在<strong>上課前、還沒投影時</strong>設定。</div>
+
+<h3>上課教材：PDF 或 PPT 都可以</h3>
+<p>每個班級可以各自選一個 PDF 或 PPT 檔，例如甲班用 PDF、乙班用 PPT。按「📁 選擇 PDF／PPT」選檔案，按鈕會自動變成「🚀 開啟 PDF」或「🚀 開啟 PPT」。</p>
+
+<h3>上課用的 PDF：自動記住上到第幾頁</h3>
+<ol>
+  <li><strong>課前，每班選一次 PDF</strong>：切到那個班級，按「📁 選擇 PDF／PPT」，從「檔案」App 或雲端硬碟選講義或課本的 PDF。PDF 會存進這台 iPad 裡，以後不用再選。</li>
+  <li><strong>上課時</strong>：按「🚀 開啟 PDF」。它會全螢幕打開，直接跳到上次上到的那一頁。</li>
+  <li><strong>翻頁</strong>：點畫面右邊是下一頁，點左邊是上一頁，也可以左右滑動。點畫面中間會出現按鈕；點中間的頁數可以直接輸入要跳到第幾頁。</li>
+  <li><strong>放大縮小</strong>：
+    <ul>
+      <li>兩指在畫面上張開就放大、捏合就縮小，跟看照片一樣，最大 5 倍。</li>
+      <li>在畫面中間點兩下，會放大那個位置；放大後點兩下，回到整頁。</li>
+      <li>也可以用下方的「＋」「－」按鈕。按中間顯示百分比的按鈕，會回到「全頁」。</li>
+      <li>放大後用一根手指拖曳，可以移動到要看的地方。<strong>放大時點畫面不會翻頁</strong>，避免講解時不小心翻走。</li>
+      <li>換到下一頁時，會自動回到整頁大小。</li>
+    </ul>
+  </li>
+  <li><strong>下課</strong>：按「✕ 關閉（記住這頁）」。頁數會自動存起來，下次這個班打開 PDF 就從這一頁開始。不用自己輸入頁數。</li>
+</ol>
+<ul>
+  <li>每個班級可以存不同的 PDF。要換下一課的 PDF，按「📁 換檔案」，頁數會從第 1 頁重新開始。</li>
+  <li>PDF 只存在這台 iPad 裡，「📦 匯出全部備份」不會包含 PDF。換 iPad 時要重新選一次。</li>
+  <li>PDF 很大的話（例如超過 100 MB），存入可能要等一下。</li>
+  <li>在 Windows 筆電版上，按「📁 綁定簡報」也可以選 PDF，會用 Adobe Acrobat 打開並跳到上次的頁數。</li>
+</ul>
+
+<h3>上課用的 PPT：用 PowerPoint 或 Keynote 開</h3>
+<ol>
+  <li><strong>課前，每班選一次 PPT</strong>：切到那個班級，按「📁 選擇 PDF／PPT」，選 .pptx 或 .ppt 檔。檔案會存進這台 iPad 裡。</li>
+  <li><strong>上課時</strong>：按「🚀 開啟 PPT」，會跳出一個視窗，用大字提醒「上次上到第 N 頁」。</li>
+  <li>按「📊 用 PowerPoint／Keynote 開啟」，在跳出的選單裡點 <strong>PowerPoint</strong> 或 <strong>Keynote</strong>，簡報就會在那個 App 打開。iPad 要先安裝其中一個 App。</li>
+  <li>打開後，<strong>自己跳到視窗提醒的那一頁</strong>。</li>
+  <li><strong>下課</strong>：回到控台，在「上到第 __ 頁」填頁數，按「💾 儲存進度」。</li>
+</ol>
+<div class="box warn">PPT 是交給 PowerPoint 或 Keynote 打開的，網頁沒辦法叫它們跳到指定頁數，也讀不到你翻到第幾頁，所以<strong>頁數要自己跳、自己存</strong>。想要自動記頁數，可以把 PPT 另存成 PDF 再選 PDF（但 PDF 沒有動畫）。</div>
+<p>在電腦的瀏覽器用網址版時，按「📊 用 PowerPoint／Keynote 開啟」會下載這個簡報，請在瀏覽器的下載清單點開它。</p>
+
+<h3>習慣用 GoodNotes 的老師這樣做</h3>
+<p>如果你平常用 GoodNotes 開講義（可以在上面畫重點、寫字），可以不用控台的 PDF 功能。注意：控台<strong>沒辦法</strong>叫 GoodNotes 開到指定頁數，也讀不到你在 GoodNotes 翻到第幾頁，所以要照下面的方式做。</p>
+<div class="box">
+  <strong>方法 1：每個班一份 PDF（最簡單，推薦）</strong>
+  <ol>
+    <li>在 GoodNotes 裡把講義複製成幾份，每班一份，例如「301 第五課」「302 第五課」。</li>
+    <li>上哪一班就打開那一班的那一份。</li>
+  </ol>
+  GoodNotes 會<strong>自己記住每一份上次停在哪一頁</strong>，打開就是那一頁，各班寫的筆記也會分開保存。控台完全不用管頁數。
+</div>
+<div class="box">
+  <strong>方法 2：所有班共用同一份 PDF</strong>
+  <p>GoodNotes 只會記住最後一個班翻到的頁數，所以要用控台幫你記：</p>
+  <ol>
+    <li>下課時，在控台的「上到第 __ 頁」填頁數，按「💾 儲存進度」。</li>
+    <li>下次上這一班，看控台上顯示的頁數，在 GoodNotes 點頁碼跳過去。</li>
+  </ol>
+</div>
+
+<h2>五、投影到教室大屏</h2>
+<ul>
+  <li>用 AirPlay 螢幕鏡像，或 HDMI 轉接線把 iPad 畫面接到大屏。</li>
+  <li>鏡像時，大屏和 iPad 的畫面完全一樣，學生看得到你點了哪裡。所以請照第四節的方式操作：先點星星，再點學生。</li>
+</ul>
+
+<h2>六、注意事項</h2>
+<ul>
+  <li><strong>資料存在哪裡</strong>：名單、進度、設定都存在 iPad 的這個程式裡，不會上傳。</li>
+  <li><strong>主畫面圖示和 Safari 分頁是分開的</strong>：在 Safari 分頁匯入的名單，主畫面圖示裡看不到，反過來也一樣。請固定從主畫面圖示使用。</li>
+  <li><strong>定期備份</strong>：如果清除了 Safari 的網站資料、刪掉主畫面圖示，或換新 iPad，資料就會不見。建議每隔一段時間按一次「📦 匯出全部備份」，把檔案存到雲端硬碟。</li>
+  <li><strong>需要網路的功能</strong>：Google 試算表同步、計時器的字型和外觀，以及<strong>開啟 PDF</strong>（要從網路載入 PDF 閱讀器，請確認 iPad 有連上網路）。抽籤、記點、星星功能不需要網路，但第一次打開網址時要有網路。</li>
+  <li><strong>Google 試算表同步（可以不用）</strong>：預設沒有連到任何試算表。想把加扣分自動記到自己的試算表，再到「📊 綁定 Google 試算表」設定。</li>
+</ul>
+
+<h2>七、分享須知</h2>
+<ul>
+  <li>網址和這份說明<strong>只分享給老師</strong>。說明裡寫了星星的暗中用法，學生看到就失效了。</li>
+  <li>不要把自己的「全部備份」檔案傳給別人，裡面有你的學生姓名和設定。</li>
+  <li>程式更新時，只要更新網址上的檔案。大家下次打開就是新版，已存的名單不會不見。</li>
+</ul>
+
+<h2>八、用電腦上課，資料存在隨身碟</h2>
+<p>適合在學校的桌機上課、每次可能用不同電腦的老師。資料會跟著隨身碟走，插到哪台電腦都能接著用。</p>
+<div class="box warn">這個功能只有<strong>電腦</strong>的 <strong>Edge</strong> 或 <strong>Chrome</strong> 才有。iPad、Safari、Firefox 沒有這個按鈕，請改用「📦 匯出全部備份」。</div>
+
+<h3>第一次設定（只要做一次）</h3>
+<ol>
+  <li>在隨身碟裡<strong>新增一個資料夾</strong>，例如取名「課堂控台」。不要直接選整個隨身碟。</li>
+  <li>在電腦用 Edge 或 Chrome 打開網址 <strong>https://paoyu00-teach.github.io/classroom-cockpit/</strong>。</li>
+  <li>往下捲到「📦 匯出全部備份」那一區，按「<strong>🔌 資料存在隨身碟</strong>」。</li>
+  <li>選剛才建立的「課堂控台」資料夾 → 按「選取資料夾」→ 瀏覽器問能不能修改檔案時，按「<strong>允許</strong>」或「<strong>編輯檔案</strong>」。</li>
+  <li>畫面上方出現綠色的「🔌 資料自動存在隨身碟資料夾「課堂控台」｜已儲存」，就完成了。</li>
+</ol>
+<p>之後名單、分數、進度、星星設定，只要一有變動，<strong>一兩秒內就會自動存進隨身碟</strong>，資料夾裡會有一個「課堂控台資料.json」。網頁版選的 PDF／PPT 也會複製一份到資料夾裡的「教材」資料夾。</p>
+
+<h3>換到另一台電腦</h3>
+<ol>
+  <li>插上隨身碟，用 Edge 或 Chrome 打開同一個網址。</li>
+  <li>按「🔌 資料存在隨身碟」，選隨身碟裡同一個「課堂控台」資料夾，按「允許」。</li>
+  <li>隨身碟上的班級、名單、進度就會出現。PDF／PPT 第一次打開時，也會自動從隨身碟讀進來。</li>
+</ol>
+<p>如果這台電腦上本來就有別的資料，會跳出「要用哪一份資料？」。<strong>一般請選「用隨身碟上的資料（建議）」</strong>。</p>
+
+<h3>回到用過的電腦</h3>
+<p>同一台電腦會記得上次的資料夾。打開時如果上方出現黃色的「請插好隨身碟，再按 連接隨身碟」，插好隨身碟後按「連接隨身碟」→「允許」就好。</p>
+
+<h3>要注意</h3>
+<ul>
+  <li><strong>拔隨身碟前</strong>，看一下上方綠色那行是不是「已儲存 時間」，不是「儲存中…」。</li>
+  <li>上課中隨身碟被拔掉，上方會變成紅色「存不進隨身碟」。資料會先存在這台電腦，插回去後按「<strong>重新連接</strong>」，剛才的變動就會補存回隨身碟。</li>
+  <li>不要在兩台電腦<strong>同時</strong>開著同一個隨身碟資料。</li>
+  <li>隨身碟可能弄丟或壞掉，偶爾還是按一次「📦 匯出全部備份」，把檔案存到雲端硬碟。</li>
+  <li>不想再用隨身碟時，按上方綠色那行的「中斷連接」，之後資料只存在那台電腦。</li>
+  <li>也可以把整個程式放在隨身碟裡（不用網路也能開）：把「ClassroomCockpit_iPad」資料夾複製到隨身碟的「課堂控台」資料夾裡，在電腦上雙擊裡面的 <code>index.html</code> 打開，再照上面的步驟連接同一個資料夾。不過開 PDF 還是需要網路。</li>
+</ul>
+</main>
+</body>
+</html>
