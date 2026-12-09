@@ -99,6 +99,13 @@ function isPickable(t, s = loadStealth()) {
   if (liveForceName && cleanName(t.name) === liveForceName) return true;
   return stealthRule(t.name, s) !== 'never';
 }
+// 這節課還沒抽過的人優先；全班都抽過一輪後，才開始重複
+function hasFreshLeft(s) {
+  return tiles.some(t => isPickable(t, s) && !s.lesson.picked.includes(cleanName(t.name)));
+}
+function isRepeatPick(t, s) {
+  return isPickable(t, s) && s.lesson.picked.includes(cleanName(t.name)) && hasFreshLeft(s);
+}
 function markPicked(name) {
   let k = cleanName(name), s = loadStealth();
   if (!s.lesson.picked.includes(k)) { s.lesson.picked.push(k); saveStealth(s); }
@@ -120,7 +127,8 @@ function landingKind(idx, target, s) {
   if (!t) return 'bad';
   if (t.kind === 'student') {
     if (target && t === target) return 'direct';
-    return isPickable(t, s) ? 'other' : 'bad';
+    if (!isPickable(t, s)) return 'bad';
+    return isRepeatPick(t, s) ? 'repeat' : 'other';
   }
   if (ignoreSpecial) return 'none';
   return t.kind; // 'door' | 'chance' | 'fate'
@@ -144,6 +152,8 @@ function planMove(options, cur) {
   }
   // 沒有目標，或這次骰不到目標（目標保留到下一次）：避開「不點」的學生；有目標時也盡量不抽到別人
   let safe = options.filter(o => kindOf(o) !== 'bad');
+  let noRepeat = safe.filter(o => kindOf(o) !== 'repeat');
+  if (noRepeat.length) safe = noRepeat;
   if (target) {
     let quiet = safe.filter(o => kindOf(o) === 'none');
     if (quiet.length) safe = quiet;
@@ -151,12 +161,12 @@ function planMove(options, cur) {
   return { opt: pick(safe.length ? safe : options), hit: false };
 }
 function randomPickableName() {
-  let s = loadStealth(), list = tiles.filter(t => isPickable(t, s));
+  let s = loadStealth(), list = tiles.filter(t => isPickable(t, s) && !isRepeatPick(t, s));
   return list.length ? list[Math.floor(Math.random() * list.length)].name : '同學';
 }
 function randomDoorDestination() {
   let s = loadStealth();
-  let idxs = tiles.map((t, i) => i).filter(i => isPickable(tiles[i], s) || (!ignoreSpecial && (tiles[i].kind === 'chance' || tiles[i].kind === 'fate')));
+  let idxs = tiles.map((t, i) => i).filter(i => (isPickable(tiles[i], s) && !isRepeatPick(tiles[i], s)) || (!ignoreSpecial && (tiles[i].kind === 'chance' || tiles[i].kind === 'fate')));
   return idxs.length ? idxs[Math.floor(Math.random() * idxs.length)] : Math.floor(Math.random() * tiles.length);
 }
 
